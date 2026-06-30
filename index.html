@@ -5,375 +5,801 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Commons — Infrastructure for the new economy</title>
   <meta name="description" content="Commons builds the shared infrastructure that powers cooperative ownership and democratic participation at scale." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <style>
+    /* ─── RESET ─────────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* ─── DESIGN TOKENS ─────────────────────────────────── */
     :root {
-      --green: #1a5c3a;
-      --green-light: #2d7a52;
-      --green-muted: #e8f2ed;
-      --ink: #0f1f17;
-      --ink-secondary: #4a5e54;
-      --white: #fafcfb;
-      --stone: #f0f4f2;
-      --border: #d4e2da;
-      --accent: #3eb574;
+      /* Color */
+      --green-900: #0d3320;
+      --green-800: #1a5c3a;
+      --green-700: #2d7a52;
+      --green-600: #3eb574;
+      --green-100: #e8f2ed;
+      --green-50:  #f2f8f5;
+
+      --ink-900: #0c1a11;
+      --ink-700: #1f3328;
+      --ink-500: #4a5e54;
+      --ink-300: #8fa89b;
+
+      --surface-0: #fafcfb;
+      --surface-1: #f0f4f2;
+      --surface-2: #e4ece8;
+
+      --border-subtle: #d4e2da;
+      --border-default: #b8cec5;
+
+      /* Typography */
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Lora', 'Georgia', serif;
+
+      /* Scale */
+      --text-xs:   0.75rem;
+      --text-sm:   0.875rem;
+      --text-base: 1rem;
+      --text-lg:   1.125rem;
+      --text-xl:   1.25rem;
+      --text-2xl:  1.5rem;
+      --text-3xl:  2rem;
+      --text-4xl:  2.75rem;
+      --text-5xl:  3.75rem;
+
+      /* Spacing */
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5rem;
+      --space-24: 6rem;
+
+      /* Radius */
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+
+      /* Shadow */
+      --shadow-sm: 0 1px 2px rgba(15, 31, 23, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 31, 23, 0.08);
+      --shadow-lg: 0 8px 24px rgba(15, 31, 23, 0.10);
     }
 
-    html { font-size: 16px; }
+    /* ─── BASE ───────────────────────────────────────────── */
+    html { font-size: 16px; scroll-behavior: smooth; }
 
     body {
-      font-family: 'Georgia', serif;
-      background: var(--white);
-      color: var(--ink);
+      font-family: var(--font-sans);
+      background: var(--surface-0);
+      color: var(--ink-900);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    /* NAV */
+    /* ─── LOGO ───────────────────────────────────────────── */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .logo-wordmark {
+      font-family: var(--font-serif);
+      font-size: var(--text-lg);
+      font-weight: 500;
+      color: var(--green-800);
+      letter-spacing: -0.01em;
+      line-height: 1;
+    }
+
+    /* ─── NAV ────────────────────────────────────────────── */
     nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 1.25rem 2rem;
-      border-bottom: 1px solid var(--border);
+      padding: var(--space-5) var(--space-8);
+      border-bottom: 1px solid var(--border-subtle);
       position: sticky;
       top: 0;
-      background: rgba(250, 252, 251, 0.95);
-      backdrop-filter: blur(8px);
+      background: rgba(250, 252, 251, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       z-index: 100;
-    }
-
-    .logo {
-      font-family: 'Georgia', serif;
-      font-size: 1.25rem;
-      font-weight: bold;
-      color: var(--green);
-      letter-spacing: -0.02em;
-      text-decoration: none;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 2rem;
+      gap: var(--space-8);
       list-style: none;
     }
 
     .nav-links a {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.875rem;
-      color: var(--ink-secondary);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-500);
       text-decoration: none;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.005em;
+      transition: color 0.12s;
     }
 
-    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover { color: var(--ink-900); }
 
+    /* ─── BUTTONS ────────────────────────────────────────── */
     .btn {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
       font-weight: 500;
-      padding: 0.5rem 1.25rem;
-      border-radius: 6px;
+      line-height: 1;
+      padding: 0.5625rem var(--space-5);
+      border-radius: var(--radius-md);
       text-decoration: none;
       cursor: pointer;
-      transition: all 0.15s;
-      border: none;
+      transition: background 0.12s, color 0.12s, border-color 0.12s, box-shadow 0.12s, transform 0.08s;
+      border: 1.5px solid transparent;
+      white-space: nowrap;
     }
+
+    .btn:active { transform: scale(0.98); }
 
     .btn-primary {
-      background: var(--green);
+      background: var(--green-800);
       color: white;
+      border-color: var(--green-800);
+      box-shadow: var(--shadow-sm);
     }
 
-    .btn-primary:hover { background: var(--green-light); }
-
-    /* HERO */
-    .hero {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 6rem 2rem 5rem;
-      text-align: center;
-    }
-
-    .eyebrow {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--green);
-      margin-bottom: 1.5rem;
-    }
-
-    h1 {
-      font-size: clamp(2.25rem, 5vw, 3.75rem);
-      font-weight: normal;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-      margin-bottom: 1.5rem;
-    }
-
-    h1 em {
-      font-style: normal;
-      color: var(--green);
-    }
-
-    .hero-sub {
-      font-size: 1.125rem;
-      color: var(--ink-secondary);
-      max-width: 560px;
-      margin: 0 auto 2.5rem;
-      line-height: 1.7;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
+    .btn-primary:hover {
+      background: var(--green-700);
+      border-color: var(--green-700);
+      box-shadow: var(--shadow-md);
     }
 
     .btn-outline {
       background: transparent;
-      color: var(--ink);
-      border: 1.5px solid var(--border);
+      color: var(--ink-700);
+      border-color: var(--border-default);
     }
 
     .btn-outline:hover {
-      border-color: var(--ink-secondary);
-    }
-
-    /* STATS */
-    .stats {
-      background: var(--stone);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .stats-inner {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 3rem 2rem;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-      text-align: center;
-    }
-
-    .stat-num {
-      font-size: 2.5rem;
-      font-weight: normal;
-      letter-spacing: -0.04em;
-      color: var(--green);
-      line-height: 1;
-      margin-bottom: 0.5rem;
-    }
-
-    .stat-label {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.875rem;
-      color: var(--ink-secondary);
-    }
-
-    /* FEATURES */
-    .features {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 5rem 2rem;
-    }
-
-    .section-title {
-      font-size: 1.75rem;
-      font-weight: normal;
-      letter-spacing: -0.025em;
-      text-align: center;
-      margin-bottom: 3rem;
-      color: var(--ink);
-    }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .feature-card {
-      background: var(--stone);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.75rem;
-    }
-
-    .feature-icon {
-      width: 36px;
-      height: 36px;
-      background: var(--green-muted);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1rem;
-      font-size: 1.125rem;
-    }
-
-    .feature-card h3 {
-      font-size: 1rem;
-      font-weight: normal;
-      letter-spacing: -0.01em;
-      margin-bottom: 0.5rem;
-      color: var(--ink);
-    }
-
-    .feature-card p {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.875rem;
-      color: var(--ink-secondary);
-      line-height: 1.6;
-    }
-
-    /* CTA */
-    .cta {
-      background: var(--green);
-      color: white;
-      text-align: center;
-      padding: 5rem 2rem;
-    }
-
-    .cta h2 {
-      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-      font-weight: normal;
-      letter-spacing: -0.025em;
-      margin-bottom: 1rem;
-    }
-
-    .cta p {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 1rem;
-      opacity: 0.8;
-      margin-bottom: 2rem;
-      max-width: 480px;
-      margin-left: auto;
-      margin-right: auto;
+      border-color: var(--ink-500);
+      color: var(--ink-900);
     }
 
     .btn-white {
       background: white;
-      color: var(--green);
+      color: var(--green-800);
+      border-color: white;
+      box-shadow: var(--shadow-sm);
     }
 
-    .btn-white:hover { background: var(--green-muted); }
+    .btn-white:hover {
+      background: var(--green-50);
+      box-shadow: var(--shadow-md);
+    }
 
-    /* FOOTER */
+    .btn-lg {
+      font-size: var(--text-base);
+      padding: 0.75rem var(--space-6);
+      border-radius: var(--radius-lg);
+    }
+
+    /* ─── SECTION WRAPPER ────────────────────────────────── */
+    .section {
+      padding: var(--space-20) var(--space-8);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .container-sm {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* ─── EYEBROW ─────────────────────────────────────────── */
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green-700);
+      margin-bottom: var(--space-4);
+    }
+
+    /* ─── HEADINGS ────────────────────────────────────────── */
+    .heading-xl {
+      font-family: var(--font-serif);
+      font-size: clamp(var(--text-3xl), 5.5vw, var(--text-5xl));
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--ink-900);
+    }
+
+    .heading-lg {
+      font-family: var(--font-serif);
+      font-size: clamp(var(--text-2xl), 3.5vw, var(--text-4xl));
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--ink-900);
+    }
+
+    .heading-md {
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--ink-900);
+    }
+
+    .text-accent { color: var(--green-700); }
+
+    /* ─── HERO ────────────────────────────────────────────── */
+    .hero {
+      padding: var(--space-24) var(--space-8) var(--space-20);
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--green-700);
+      background: var(--green-100);
+      border: 1px solid var(--green-600);
+      padding: var(--space-1) var(--space-3);
+      border-radius: 999px;
+      margin-bottom: var(--space-6);
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green-600);
+      flex-shrink: 0;
+    }
+
+    .hero-sub {
+      font-size: var(--text-lg);
+      color: var(--ink-500);
+      max-width: 560px;
+      margin: var(--space-5) auto var(--space-10);
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: var(--space-3);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ─── STATS ───────────────────────────────────────────── */
+    .stats {
+      background: var(--surface-1);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .stats-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-2);
+      padding: var(--space-12) var(--space-8);
+      text-align: center;
+    }
+
+    .stat-item {
+      padding: var(--space-6);
+    }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: clamp(var(--text-3xl), 4vw, var(--text-4xl));
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      color: var(--green-800);
+      line-height: 1;
+      margin-bottom: var(--space-2);
+    }
+
+    .stat-label {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-500);
+    }
+
+    .stat-divider {
+      width: 1px;
+      background: var(--border-subtle);
+      margin: var(--space-4) 0;
+    }
+
+    /* ─── FEATURE CARDS ──────────────────────────────────── */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .card {
+      background: var(--surface-0);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+      border-color: var(--border-default);
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--green-100);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-4);
+      font-size: 1.25rem;
+    }
+
+    .card h3 {
+      font-family: var(--font-serif);
+      font-size: var(--text-lg);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      margin-bottom: var(--space-2);
+      color: var(--ink-900);
+    }
+
+    .card p {
+      font-size: var(--text-sm);
+      color: var(--ink-500);
+      line-height: 1.65;
+    }
+
+    /* ─── HOW IT WORKS ────────────────────────────────────── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-8);
+      counter-reset: step;
+    }
+
+    .step {
+      counter-increment: step;
+    }
+
+    .step-num {
+      font-family: var(--font-serif);
+      font-size: var(--text-3xl);
+      font-weight: 400;
+      color: var(--green-100);
+      line-height: 1;
+      margin-bottom: var(--space-3);
+    }
+
+    .step-num::before { content: counter(step, decimal-leading-zero); }
+
+    .step h3 {
+      font-family: var(--font-serif);
+      font-size: var(--text-xl);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--ink-900);
+      margin-bottom: var(--space-2);
+    }
+
+    .step p {
+      font-size: var(--text-sm);
+      color: var(--ink-500);
+      line-height: 1.65;
+    }
+
+    /* ─── TESTIMONIAL ─────────────────────────────────────── */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .testimonial {
+      background: var(--surface-0);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .testimonial-body {
+      font-family: var(--font-serif);
+      font-size: var(--text-base);
+      font-style: italic;
+      color: var(--ink-700);
+      line-height: 1.7;
+      margin-bottom: var(--space-5);
+    }
+
+    .testimonial-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .testimonial-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--green-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--green-800);
+      flex-shrink: 0;
+    }
+
+    .testimonial-author {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-900);
+      line-height: 1.3;
+    }
+
+    .testimonial-org {
+      font-size: var(--text-xs);
+      color: var(--ink-500);
+    }
+
+    /* ─── SECTION DIVIDER ─────────────────────────────────── */
+    .section-header {
+      text-align: center;
+      margin-bottom: var(--space-12);
+    }
+
+    .section-header .heading-lg {
+      margin-bottom: var(--space-3);
+    }
+
+    .section-header p {
+      font-size: var(--text-base);
+      color: var(--ink-500);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ─── CTA STRIP ───────────────────────────────────────── */
+    .cta-strip {
+      background: var(--green-800);
+      color: white;
+      text-align: center;
+    }
+
+    .cta-strip .heading-lg { color: white; }
+
+    .cta-strip .heading-lg .text-accent {
+      color: var(--green-600);
+    }
+
+    .cta-sub {
+      font-size: var(--text-base);
+      color: rgba(255,255,255,0.72);
+      max-width: 440px;
+      margin: var(--space-4) auto var(--space-8);
+      line-height: 1.7;
+    }
+
+    /* ─── FOOTER ──────────────────────────────────────────── */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem;
+      border-top: 1px solid var(--border-subtle);
+      padding: var(--space-8);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.8125rem;
-      color: var(--ink-secondary);
+      gap: var(--space-4);
     }
 
-    footer .logo { font-size: 1rem; }
+    .footer-links {
+      display: flex;
+      gap: var(--space-6);
+      list-style: none;
+    }
 
-    @media (max-width: 640px) {
+    .footer-links a {
+      font-size: var(--text-sm);
+      color: var(--ink-300);
+      text-decoration: none;
+      transition: color 0.12s;
+    }
+
+    .footer-links a:hover { color: var(--ink-500); }
+
+    .footer-copy {
+      font-size: var(--text-xs);
+      color: var(--ink-300);
+    }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: var(--space-4) var(--space-5); }
       .nav-links { display: none; }
-      .stats-inner { grid-template-columns: 1fr; gap: 1.5rem; }
-      .hero { padding: 4rem 1.5rem 3rem; }
-      footer { flex-direction: column; gap: 1rem; text-align: center; }
+      .stats-inner { grid-template-columns: 1fr; gap: 0; }
+      .stat-item { border-bottom: 1px solid var(--border-subtle); }
+      .stat-item:last-child { border-bottom: none; }
+      .section { padding: var(--space-16) var(--space-5); }
+      .hero { padding: var(--space-16) var(--space-5) var(--space-12); }
+      footer { flex-direction: column; text-align: center; }
+      .footer-links { display: none; }
     }
   </style>
 </head>
 <body>
 
+  <!-- NAV -->
   <nav>
-    <a class="logo" href="/">Commons</a>
+    <a class="logo" href="/">
+      <svg class="logo-mark" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="28" height="28" rx="7" fill="#1a5c3a"/>
+        <circle cx="9" cy="9" r="2.5" fill="white" fill-opacity="0.9"/>
+        <circle cx="19" cy="9" r="2.5" fill="white" fill-opacity="0.9"/>
+        <circle cx="9" cy="19" r="2.5" fill="white" fill-opacity="0.9"/>
+        <circle cx="19" cy="19" r="2.5" fill="white" fill-opacity="0.9"/>
+        <circle cx="14" cy="14" r="3" fill="#3eb574"/>
+        <line x1="9" y1="9" x2="19" y2="9" stroke="white" stroke-opacity="0.35" stroke-width="1"/>
+        <line x1="9" y1="19" x2="19" y2="19" stroke="white" stroke-opacity="0.35" stroke-width="1"/>
+        <line x1="9" y1="9" x2="9" y2="19" stroke="white" stroke-opacity="0.35" stroke-width="1"/>
+        <line x1="19" y1="9" x2="19" y2="19" stroke="white" stroke-opacity="0.35" stroke-width="1"/>
+        <line x1="9" y1="9" x2="14" y2="14" stroke="#3eb574" stroke-opacity="0.6" stroke-width="1"/>
+        <line x1="19" y1="9" x2="14" y2="14" stroke="#3eb574" stroke-opacity="0.6" stroke-width="1"/>
+        <line x1="9" y1="19" x2="14" y2="14" stroke="#3eb574" stroke-opacity="0.6" stroke-width="1"/>
+        <line x1="19" y1="19" x2="14" y2="14" stroke="#3eb574" stroke-opacity="0.6" stroke-width="1"/>
+      </svg>
+      <span class="logo-wordmark">Commons</span>
+    </a>
     <ul class="nav-links">
       <li><a href="#features">Product</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#how-it-works">How it works</a></li>
+      <li><a href="#testimonials">Stories</a></li>
     </ul>
     <a href="#contact" class="btn btn-primary">Request access</a>
   </nav>
 
   <main>
+
+    <!-- HERO -->
     <section class="hero">
-      <p class="eyebrow">Now in private beta</p>
-      <h1>Infrastructure for the <em>new economy</em></h1>
-      <p class="hero-sub">Commons builds the shared stack that powers cooperative ownership and democratic participation at scale. Governance, treasury, and membership — composable, auditable, fast.</p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn btn-primary">Request early access</a>
-        <a href="#features" class="btn btn-outline">See how it works</a>
+      <div class="container-sm">
+        <span class="hero-badge">Now in private beta</span>
+        <h1 class="heading-xl">
+          Infrastructure for the<br>
+          <em class="text-accent" style="font-style:normal">new economy</em>
+        </h1>
+        <p class="hero-sub">Commons builds the shared stack that powers cooperative ownership and democratic participation at scale. Governance, treasury, membership — composable, auditable, fast.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary btn-lg">Request early access</a>
+          <a href="#features" class="btn btn-outline btn-lg">See how it works</a>
+        </div>
       </div>
     </section>
 
+    <!-- STATS -->
     <section class="stats">
-      <div class="stats-inner">
-        <div>
-          <div class="stat-num">12k+</div>
-          <div class="stat-label">Members onboarded</div>
-        </div>
-        <div>
-          <div class="stat-num">$4.2M</div>
-          <div class="stat-label">Treasury managed</div>
-        </div>
-        <div>
-          <div class="stat-num">99.9%</div>
-          <div class="stat-label">Uptime SLA</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="features" id="features">
-      <h2 class="section-title">Everything a democratic org needs</h2>
-      <div class="feature-grid">
-        <div class="feature-card">
-          <div class="feature-icon">⚡</div>
-          <h3>Governance engine</h3>
-          <p>Proposal creation, quorum rules, vote weighting, and audit trails — out of the box. Plug in your own logic when you need to.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🏛</div>
-          <h3>Treasury management</h3>
-          <p>Multi-sig wallets, spending policies, and real-time reporting. Members see exactly where every dollar goes.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🪪</div>
-          <h3>Member registry</h3>
-          <p>Roles, tiers, and credentials in a single source of truth. Integrates with your existing identity stack via open standards.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🔌</div>
-          <h3>Open API</h3>
-          <p>Every feature is an endpoint. Build on top of Commons or embed it in tools your members already use.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🔒</div>
-          <h3>Compliance-ready</h3>
-          <p>SOC 2 Type II, GDPR, and audit-ready exports. Built for organizations that answer to their members, not just their board.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">📊</div>
-          <h3>Analytics</h3>
-          <p>Participation rates, engagement trends, and financial health — visualized for leadership and transparent to members.</p>
+      <div class="container">
+        <div class="stats-inner">
+          <div class="stat-item">
+            <div class="stat-num">12k+</div>
+            <div class="stat-label">Members onboarded</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">$4.2M</div>
+            <div class="stat-label">Treasury managed</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">99.9%</div>
+            <div class="stat-label">Uptime SLA</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="cta" id="contact">
-      <h2>Ready to build on Commons?</h2>
-      <p>We're onboarding a small cohort of early partners. Tell us about your organization.</p>
-      <a href="mailto:hello@commons.coop" class="btn btn-white">Get in touch</a>
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Product</p>
+          <h2 class="heading-lg">Everything a democratic org needs</h2>
+          <p>One platform. No duct tape.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Governance engine</h3>
+            <p>Proposal creation, quorum rules, vote weighting, and audit trails — out of the box. Plug in your own logic when you need to.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🏛</div>
+            <h3>Treasury management</h3>
+            <p>Multi-sig wallets, spending policies, and real-time reporting. Members see exactly where every dollar goes.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🪪</div>
+            <h3>Member registry</h3>
+            <p>Roles, tiers, and credentials in a single source of truth. Integrates with your existing identity stack via open standards.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔌</div>
+            <h3>Open API</h3>
+            <p>Every feature is an endpoint. Build on top of Commons or embed it in tools your members already use.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔒</div>
+            <h3>Compliance-ready</h3>
+            <p>SOC 2 Type II, GDPR, and audit-ready exports. Built for organizations that answer to their members, not just their board.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>Analytics</h3>
+            <p>Participation rates, engagement trends, and financial health — visualized for leadership and transparent to members.</p>
+          </div>
+        </div>
+      </div>
     </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how-it-works" style="background: var(--surface-1); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">How it works</p>
+          <h2 class="heading-lg">From setup to governance in days</h2>
+          <p>Commons handles the hard infrastructure. You focus on your community.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num"></div>
+            <h3>Define your structure</h3>
+            <p>Configure membership tiers, voting weights, and spending rules. Commons provides sane defaults or lets you start from scratch.</p>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <h3>Onboard your members</h3>
+            <p>Import existing members or invite new ones. Credentials and roles sync automatically as your org evolves.</p>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <h3>Run your first vote</h3>
+            <p>Create a proposal, set a quorum threshold, and let Commons handle the mechanics. Results are immutable and auditable.</p>
+          </div>
+          <div class="step">
+            <div class="step-num"></div>
+            <h3>Integrate everything</h3>
+            <p>Connect your existing tools via the open API. Slack, Notion, Stripe — Commons fits into the workflow, not the other way around.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Early partners</p>
+          <h2 class="heading-lg">From the communities using it</h2>
+        </div>
+        <div class="testimonial-grid">
+          <div class="testimonial">
+            <p class="testimonial-body">"We spent two years duct-taping Notion, Snapshot, and spreadsheets. Commons gave us a single place where every member can see exactly what's happening. Governance actually works now."</p>
+            <div class="testimonial-meta">
+              <div class="testimonial-avatar">SK</div>
+              <div>
+                <div class="testimonial-author">Sara Kim</div>
+                <div class="testimonial-org">Executive Director, Meridian Co-op</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial">
+            <p class="testimonial-body">"The treasury module alone saved us 20 hours a month. Real-time visibility across accounts, automated policy enforcement — and our members actually trust the numbers now."</p>
+            <div class="testimonial-meta">
+              <div class="testimonial-avatar">MR</div>
+              <div>
+                <div class="testimonial-author">Marcus Rivera</div>
+                <div class="testimonial-org">CFO, Harvest Workers' Collective</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial">
+            <p class="testimonial-body">"Spinning up our member registry used to take weeks of dev time. On Commons it was a weekend. We're a small team — that leverage is everything."</p>
+            <div class="testimonial-meta">
+              <div class="testimonial-avatar">AP</div>
+              <div>
+                <div class="testimonial-author">Asha Patel</div>
+                <div class="testimonial-org">CTO, Platform6 Network</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta-strip" id="contact">
+      <div class="container-sm">
+        <p class="eyebrow" style="color: var(--green-600)">Get started</p>
+        <h2 class="heading-lg">Ready to build on <span class="text-accent">Commons</span>?</h2>
+        <p class="cta-sub">We're onboarding a small cohort of early partners. Tell us about your organization and we'll be in touch within 48 hours.</p>
+        <a href="mailto:hello@commons.coop" class="btn btn-white btn-lg">Get in touch</a>
+      </div>
+    </section>
+
   </main>
 
   <footer>
-    <a class="logo" href="/">Commons</a>
-    <span>© 2026 Commons. All rights reserved.</span>
+    <a class="logo" href="/">
+      <svg class="logo-mark" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="28" height="28" rx="7" fill="#1a5c3a"/>
+        <circle cx="9" cy="9" r="2.5" fill="white" fill-opacity="0.9"/>
+        <circle cx="19" cy="9" r="2.5" fill="white" fill-opacity="0.9"/>
+        <circle cx="9" cy="19" r="2.5" fill="white" fill-opacity="0.9"/>
+        <circle cx="19" cy="19" r="2.5" fill="white" fill-opacity="0.9"/>
+        <circle cx="14" cy="14" r="3" fill="#3eb574"/>
+        <line x1="9" y1="9" x2="19" y2="9" stroke="white" stroke-opacity="0.35" stroke-width="1"/>
+        <line x1="9" y1="19" x2="19" y2="19" stroke="white" stroke-opacity="0.35" stroke-width="1"/>
+        <line x1="9" y1="9" x2="9" y2="19" stroke="white" stroke-opacity="0.35" stroke-width="1"/>
+        <line x1="19" y1="9" x2="19" y2="19" stroke="white" stroke-opacity="0.35" stroke-width="1"/>
+        <line x1="9" y1="9" x2="14" y2="14" stroke="#3eb574" stroke-opacity="0.6" stroke-width="1"/>
+        <line x1="19" y1="9" x2="14" y2="14" stroke="#3eb574" stroke-opacity="0.6" stroke-width="1"/>
+        <line x1="9" y1="19" x2="14" y2="14" stroke="#3eb574" stroke-opacity="0.6" stroke-width="1"/>
+        <line x1="19" y1="19" x2="14" y2="14" stroke="#3eb574" stroke-opacity="0.6" stroke-width="1"/>
+      </svg>
+      <span class="logo-wordmark">Commons</span>
+    </a>
+    <ul class="footer-links">
+      <li><a href="#features">Product</a></li>
+      <li><a href="#how-it-works">How it works</a></li>
+      <li><a href="mailto:hello@commons.coop">Contact</a></li>
+    </ul>
+    <span class="footer-copy">© 2026 Commons. All rights reserved.</span>
   </footer>
 
 </body>
