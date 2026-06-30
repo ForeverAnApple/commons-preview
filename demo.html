@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commons — Investor Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --green-900: #0d3320;
+      --green-800: #1a5c3a;
+      --green-700: #2d7a52;
+      --green-600: #3eb574;
+      --green-400: #6fcf97;
+      --green-100: #e8f2ed;
+      --green-50:  #f2f8f5;
+      --ink-900: #0c1a11;
+      --ink-700: #1f3328;
+      --ink-500: #4a5e54;
+      --ink-300: #8fa89b;
+      --surface-0: #fafcfb;
+      --surface-1: #f0f4f2;
+      --surface-2: #e4ece8;
+      --border-subtle: #d4e2da;
+      --border-default: #b8cec5;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Lora', 'Georgia', serif;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      --shadow-sm: 0 1px 2px rgba(15,31,23,0.06);
+      --shadow-md: 0 4px 12px rgba(15,31,23,0.08);
+      --shadow-lg: 0 8px 24px rgba(15,31,23,0.12);
+      --shadow-xl: 0 16px 48px rgba(15,31,23,0.16);
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-sans);
+      background: var(--ink-900);
+      color: var(--ink-900);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── TOP BAR ─────────────────────────────────────────── */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.75rem;
+      background: rgba(13, 51, 32, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .logo-wordmark {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: white;
+      letter-spacing: -0.01em;
+      line-height: 1;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .slide-counter {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.05em;
+    }
+
+    .btn-exit {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      padding: 0.375rem 0.875rem;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius-md);
+      transition: all 0.12s;
+    }
+
+    .btn-exit:hover {
+      color: white;
+      border-color: rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.06);
+    }
+
+    /* ─── SLIDE CONTAINER ─────────────────────────────────── */
+    .slides-wrapper {
+      position: fixed;
+      inset: 0;
+      top: 56px;
+      bottom: 64px;
+      overflow: hidden;
+    }
+
+    .slides-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-inner {
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* ─── SLIDE THEMES ────────────────────────────────────── */
+    .slide-dark {
+      background: var(--green-900);
+      color: white;
+    }
+
+    .slide-light {
+      background: var(--surface-0);
+      color: var(--ink-900);
+    }
+
+    .slide-mid {
+      background: var(--surface-1);
+      color: var(--ink-900);
+    }
+
+    .slide-accent {
+      background: var(--green-800);
+      color: white;
+    }
+
+    /* ─── TYPE ────────────────────────────────────────────── */
+    .eyebrow {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green-600);
+      margin-bottom: 1rem;
+    }
+
+    .slide-dark .eyebrow,
+    .slide-accent .eyebrow { color: var(--green-400); }
+
+    .heading-xl {
+      font-family: var(--font-serif);
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    .slide-dark .heading-xl,
+    .slide-accent .heading-xl { color: white; }
+
+    .slide-light .heading-xl,
+    .slide-mid .heading-xl { color: var(--ink-900); }
+
+    .heading-lg {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.25rem;
+    }
+
+    .slide-dark .heading-lg,
+    .slide-accent .heading-lg { color: white; }
+
+    .body-text {
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      color: var(--ink-500);
+      max-width: 560px;
+    }
+
+    .slide-dark .body-text,
+    .slide-accent .body-text { color: rgba(255,255,255,0.65); }
+
+    .text-green { color: var(--green-600); }
+    .slide-dark .text-green,
+    .slide-accent .text-green { color: var(--green-400); }
+
+    /* ─── BOTTOM NAV ──────────────────────────────────────── */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.75rem;
+      background: rgba(13, 51, 32, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.6);
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius-md);
+      padding: 0.5rem 1.125rem;
+      cursor: pointer;
+      transition: all 0.12s;
+      letter-spacing: 0.005em;
+      user-select: none;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      color: white;
+      border-color: rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.25;
+      cursor: default;
+    }
+
+    .nav-btn-primary {
+      background: var(--green-700);
+      color: white;
+      border-color: var(--green-700);
+    }
+
+    .nav-btn-primary:hover:not(:disabled) {
+      background: var(--green-600);
+      border-color: var(--green-600);
+    }
+
+    .progress-dots {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      width: 20px;
+      border-radius: 3px;
+      background: var(--green-500, var(--green-600));
+    }
+
+    /* ─── SLIDE 1: HERO ───────────────────────────────────── */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--green-400);
+      background: rgba(62,181,116,0.12);
+      border: 1px solid rgba(62,181,116,0.25);
+      padding: 0.25rem 0.625rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green-600);
+      flex-shrink: 0;
+    }
+
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .hero-bg-pattern svg {
+      position: absolute;
+      right: -80px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.06;
+      width: 560px;
+      height: 560px;
+    }
+
+    /* ─── SLIDE 2: PROBLEM ────────────────────────────────── */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .problem-item {
+      background: white;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      gap: 0.875rem;
+      align-items: flex-start;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .problem-icon {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+      opacity: 0.75;
+    }
+
+    .problem-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink-700);
+      margin-bottom: 0.25rem;
+    }
+
+    .problem-desc {
+      font-size: 0.8125rem;
+      color: var(--ink-500);
+      line-height: 1.55;
+    }
+
+    /* ─── SLIDE 3: SOLUTION ───────────────────────────────── */
+    .solution-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .pillar {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .pillar:hover {
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(255,255,255,0.18);
+    }
+
+    .pillar-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(62,181,116,0.15);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .pillar h3 {
+      font-family: var(--font-serif);
+      font-size: 1.0625rem;
+      font-weight: 400;
+      color: white;
+      margin-bottom: 0.375rem;
+      letter-spacing: -0.01em;
+    }
+
+    .pillar p {
+      font-size: 0.8125rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.55;
+    }
+
+    /* ─── SLIDE 4: PRODUCT DEMO ───────────────────────────── */
+    .demo-chrome {
+      background: white;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xl);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .demo-chrome-bar {
+      background: var(--surface-1);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .chrome-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .chrome-url {
+      background: white;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+      color: var(--ink-500);
+      margin-left: 0.5rem;
+      flex: 1;
+      max-width: 280px;
+      font-family: var(--font-sans);
+    }
+
+    .demo-body {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      min-height: 320px;
+    }
+
+    .demo-sidebar {
+      background: var(--surface-1);
+      border-right: 1px solid var(--border-subtle);
+      padding: 1rem 0;
+    }
+
+    .demo-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.8125rem;
+      color: var(--ink-500);
+      cursor: default;
+    }
+
+    .demo-nav-item.active {
+      background: var(--green-50);
+      color: var(--green-800);
+      font-weight: 600;
+      border-right: 2px solid var(--green-700);
+    }
+
+    .demo-nav-icon { font-size: 0.875rem; }
+
+    .demo-main {
+      padding: 1.25rem 1.5rem;
+    }
+
+    .demo-section-title {
+      font-family: var(--font-serif);
+      font-size: 1.125rem;
+      font-weight: 400;
+      color: var(--ink-900);
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .proposal-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.75rem;
+      background: white;
+    }
+
+    .proposal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .proposal-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-900);
+      line-height: 1.4;
+    }
+
+    .proposal-status {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--green-800);
+      background: var(--green-100);
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      margin-left: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .proposal-meta {
+      font-size: 0.75rem;
+      color: var(--ink-300);
+      margin-bottom: 0.875rem;
+    }
+
+    .vote-bar-wrap {
+      margin-bottom: 0.5rem;
+    }
+
+    .vote-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--ink-500);
+      margin-bottom: 0.25rem;
+    }
+
+    .vote-bar {
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .vote-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--green-600);
+      transition: width 1s ease-out;
+    }
+
+    .vote-bar-fill.against { background: #e05252; }
+
+    .proposal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.875rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .quorum-tag {
+      font-size: 0.6875rem;
+      color: var(--ink-500);
+    }
+
+    .quorum-tag strong { color: var(--green-700); }
+
+    .vote-btns {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .vote-btn {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid;
+      cursor: default;
+    }
+
+    .vote-btn-for {
+      color: var(--green-800);
+      border-color: var(--green-600);
+      background: var(--green-50);
+    }
+
+    .vote-btn-against {
+      color: #c53030;
+      border-color: #fca5a5;
+      background: #fff5f5;
+    }
+
+    /* ─── SLIDE 5: TRACTION ───────────────────────────────── */
+    .traction-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+      margin-top: 1.5rem;
+    }
+
+    .stat-block {
+      padding: 1.5rem;
+      border-radius: var(--radius-xl);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      color: white;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 0.375rem;
+    }
+
+    .stat-label {
+      font-size: 0.8125rem;
+      color: rgba(255,255,255,0.5);
+      font-weight: 500;
+    }
+
+    .partners-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .partner-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.875rem 1rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-lg);
+    }
+
+    .partner-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(62,181,116,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--green-400);
+      flex-shrink: 0;
+    }
+
+    .partner-name {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 0.1rem;
+    }
+
+    .partner-desc {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ─── SLIDE 6: CTA ────────────────────────────────────── */
+    .cta-layout {
+      text-align: center;
+    }
+
+    .cta-layout .heading-xl {
+      margin-bottom: 1.25rem;
+    }
+
+    .cta-layout .body-text {
+      margin: 0 auto 2rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--green-900);
+      background: white;
+      border: 2px solid white;
+      border-radius: var(--radius-lg);
+      padding: 0.875rem 2rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.12s;
+      letter-spacing: -0.005em;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-50);
+      border-color: var(--green-50);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.65);
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius-lg);
+      padding: 0.75rem 1.5rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .btn-secondary:hover {
+      color: white;
+      border-color: rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 0.875rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ─── KEYBOARD HINT ───────────────────────────────────── */
+    .key-hint {
+      font-size: 0.6875rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.02em;
+    }
+
+    .key {
+      display: inline-block;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 3px;
+      padding: 0.05rem 0.3rem;
+      font-size: 0.625rem;
+      font-family: var(--font-sans);
+    }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 640px) {
+      .problem-grid { grid-template-columns: 1fr; }
+      .solution-pillars { grid-template-columns: 1fr; gap: 0.75rem; }
+      .traction-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+      .demo-body { grid-template-columns: 1fr; }
+      .demo-sidebar { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <a class="logo" href="index.html">
+      <svg class="logo-mark" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="28" height="28" rx="7" fill="#1a5c3a"/>
+        <circle cx="9" cy="9" r="2.5" fill="white" fill-opacity="0.9"/>
+        <circle cx="19" cy="9" r="2.5" fill="white" fill-opacity="0.9"/>
+        <circle cx="9" cy="19" r="2.5" fill="white" fill-opacity="0.9"/>
+        <circle cx="19" cy="19" r="2.5" fill="white" fill-opacity="0.9"/>
+        <circle cx="14" cy="14" r="3" fill="#3eb574"/>
+        <line x1="9" y1="9" x2="19" y2="9" stroke="white" stroke-opacity="0.35" stroke-width="1"/>
+        <line x1="9" y1="19" x2="19" y2="19" stroke="white" stroke-opacity="0.35" stroke-width="1"/>
+        <line x1="9" y1="9" x2="9" y2="19" stroke="white" stroke-opacity="0.35" stroke-width="1"/>
+        <line x1="19" y1="9" x2="19" y2="19" stroke="white" stroke-opacity="0.35" stroke-width="1"/>
+        <line x1="9" y1="9" x2="14" y2="14" stroke="#3eb574" stroke-opacity="0.6" stroke-width="1"/>
+        <line x1="19" y1="9" x2="14" y2="14" stroke="#3eb574" stroke-opacity="0.6" stroke-width="1"/>
+        <line x1="9" y1="19" x2="14" y2="14" stroke="#3eb574" stroke-opacity="0.6" stroke-width="1"/>
+        <line x1="19" y1="19" x2="14" y2="14" stroke="#3eb574" stroke-opacity="0.6" stroke-width="1"/>
+      </svg>
+      <span class="logo-wordmark">Commons</span>
+    </a>
+    <div class="topbar-right">
+      <span class="slide-counter" id="slideCounter">1 / 6</span>
+      <a class="btn-exit" href="index.html">Exit demo</a>
+    </div>
+  </header>
+
+  <!-- SLIDES -->
+  <div class="slides-wrapper">
+    <div class="slides-track" id="slidesTrack">
+
+      <!-- SLIDE 1: HERO -->
+      <div class="slide slide-dark" data-slide="1">
+        <div class="hero-bg-pattern">
+          <svg viewBox="0 0 560 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="280" cy="280" r="200" stroke="white" stroke-width="1.5"/>
+            <circle cx="280" cy="280" r="120" stroke="white" stroke-width="1.5"/>
+            <circle cx="280" cy="280" r="40" fill="white"/>
+            <circle cx="280" cy="80" r="12" fill="white"/>
+            <circle cx="480" cy="280" r="12" fill="white"/>
+            <circle cx="280" cy="480" r="12" fill="white"/>
+            <circle cx="80" cy="280" r="12" fill="white"/>
+            <circle cx="422" cy="138" r="8" fill="white" fill-opacity="0.5"/>
+            <circle cx="422" cy="422" r="8" fill="white" fill-opacity="0.5"/>
+            <circle cx="138" cy="422" r="8" fill="white" fill-opacity="0.5"/>
+            <circle cx="138" cy="138" r="8" fill="white" fill-opacity="0.5"/>
+            <line x1="280" y1="240" x2="280" y2="92" stroke="white" stroke-width="1"/>
+            <line x1="320" y1="280" x2="468" y2="280" stroke="white" stroke-width="1"/>
+            <line x1="280" y1="320" x2="280" y2="468" stroke="white" stroke-width="1"/>
+            <line x1="240" y1="280" x2="92" y2="280" stroke="white" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="slide-inner">
+          <div class="hero-badge">Investor preview · June 2026</div>
+          <h1 class="heading-xl">
+            The economy is<br>
+            being rebuilt.<br>
+            <em style="font-style:normal" class="text-green">Commons is the<br>infrastructure.</em>
+          </h1>
+          <p class="body-text" style="margin-top: 1.5rem;">
+            Cooperatives, DAOs, and community-owned organizations are growing faster than the tools that serve them. Commons closes that gap — governance, treasury, membership in one auditable platform.
+          </p>
+        </div>
+      </div>
+
+      <!-- SLIDE 2: PROBLEM -->
+      <div class="slide slide-light" data-slide="2">
+        <div class="slide-inner">
+          <p class="eyebrow">The problem</p>
+          <h2 class="heading-lg">Democratic orgs are duct-taping their infrastructure</h2>
+          <p class="body-text" style="margin-bottom: 0;">The average cooperative runs across 6+ disconnected tools. No single source of truth. No auditability. Members don't trust the numbers.</p>
+          <div class="problem-grid">
+            <div class="problem-item">
+              <span class="problem-icon">📋</span>
+              <div>
+                <div class="problem-label">Voting via Notion polls</div>
+                <div class="problem-desc">No quorum enforcement, no audit trail, results are manually tabulated.</div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <span class="problem-icon">💸</span>
+              <div>
+                <div class="problem-label">Treasury in spreadsheets</div>
+                <div class="problem-desc">Members can't see where money goes. Finance teams spend weeks per quarter reconciling.</div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <span class="problem-icon">📁</span>
+              <div>
+                <div class="problem-label">Membership in Google Sheets</div>
+                <div class="problem-desc">Roles drift. No integration with voting or treasury. Onboarding is manual.</div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <span class="problem-icon">🔌</span>
+              <div>
+                <div class="problem-label">Nothing talks to anything</div>
+                <div class="problem-desc">A vote passes but the treasury action is a separate manual step. Coordination fails at execution.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 3: SOLUTION -->
+      <div class="slide slide-dark" data-slide="3">
+        <div class="slide-inner">
+          <p class="eyebrow">The solution</p>
+          <h2 class="heading-lg">One platform. Composable infrastructure for democratic organizations.</h2>
+          <p class="body-text">Commons replaces the duct tape with a unified stack — every module speaks the same language, shares the same member graph, and writes to the same audit log.</p>
+          <div class="solution-pillars">
+            <div class="pillar">
+              <div class="pillar-icon">⚡</div>
+              <h3>Governance engine</h3>
+              <p>Proposals, quorum rules, weighted voting, immutable results. Your logic, not ours.</p>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">🏛</div>
+              <h3>Treasury</h3>
+              <p>Multi-sig accounts, spending policies, real-time visibility. Every member sees where money goes.</p>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">🪪</div>
+              <h3>Member registry</h3>
+              <p>Roles, tiers, credentials — single source of truth. Integrates with your identity stack via open standards.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 4: PRODUCT IN ACTION -->
+      <div class="slide slide-mid" data-slide="4">
+        <div class="slide-inner">
+          <p class="eyebrow">Product preview</p>
+          <h2 class="heading-lg" style="margin-bottom: 1rem;">Governance in action</h2>
+          <div class="demo-chrome">
+            <div class="demo-chrome-bar">
+              <div class="chrome-dot" style="background: #fc5f57;"></div>
+              <div class="chrome-dot" style="background: #fdbc2c;"></div>
+              <div class="chrome-dot" style="background: #33c748;"></div>
+              <div class="chrome-url">app.commons.coop / meridian-coop / governance</div>
+            </div>
+            <div class="demo-body">
+              <div class="demo-sidebar">
+                <div class="demo-nav-item active">
+                  <span class="demo-nav-icon">⚡</span> Governance
+                </div>
+                <div class="demo-nav-item">
+                  <span class="demo-nav-icon">🏛</span> Treasury
+                </div>
+                <div class="demo-nav-item">
+                  <span class="demo-nav-icon">🪪</span> Members
+                </div>
+                <div class="demo-nav-item">
+                  <span class="demo-nav-icon">📊</span> Analytics
+                </div>
+                <div class="demo-nav-item">
+                  <span class="demo-nav-icon">🔌</span> Integrations
+                </div>
+              </div>
+              <div class="demo-main">
+                <div class="demo-section-title">Active proposals</div>
+
+                <div class="proposal-card">
+                  <div class="proposal-header">
+                    <div class="proposal-title">Allocate $18,000 for summer harvest equipment</div>
+                    <div class="proposal-status">Voting open</div>
+                  </div>
+                  <div class="proposal-meta">Proposed by Marcus Rivera · Closes Jun 34, 2026 · 248 eligible voters</div>
+                  <div class="vote-bar-wrap">
+                    <div class="vote-bar-label">
+                      <span style="color: var(--green-700); font-weight: 600;">For — 73%</span>
+                      <span>182 votes</span>
+                    </div>
+                    <div class="vote-bar"><div class="vote-bar-fill" style="width: 73%;"></div></div>
+                  </div>
+                  <div class="vote-bar-wrap">
+                    <div class="vote-bar-label">
+                      <span style="color: #c53030; font-weight: 600;">Against — 14%</span>
+                      <span>35 votes</span>
+                    </div>
+                    <div class="vote-bar"><div class="vote-bar-fill against" style="width: 14%;"></div></div>
+                  </div>
+                  <div class="proposal-footer">
+                    <div class="quorum-tag">Quorum: <strong>71% reached</strong> · threshold 60%</div>
+                    <div class="vote-btns">
+                      <div class="vote-btn vote-btn-for">For</div>
+                      <div class="vote-btn vote-btn-against">Against</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="proposal-card" style="opacity: 0.7;">
+                  <div class="proposal-header">
+                    <div class="proposal-title">Amend bylaws — remote member voting rights</div>
+                    <div class="proposal-status" style="background: var(--surface-2); color: var(--ink-500);">Closed · Passed</div>
+                  </div>
+                  <div class="proposal-meta">Closed Jun 22 · Final: 89% for, 11% against · Quorum met</div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 5: TRACTION -->
+      <div class="slide slide-dark" data-slide="5">
+        <div class="slide-inner">
+          <p class="eyebrow">Traction</p>
+          <h2 class="heading-lg">Early partners are already running on Commons</h2>
+          <div class="traction-layout">
+            <div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.875rem; margin-bottom: 0.875rem;">
+                <div class="stat-block">
+                  <div class="stat-num">12k+</div>
+                  <div class="stat-label">Members managed</div>
+                </div>
+                <div class="stat-block">
+                  <div class="stat-num">$4.2M</div>
+                  <div class="stat-label">Treasury on platform</div>
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.875rem;">
+                <div class="stat-block">
+                  <div class="stat-num">340+</div>
+                  <div class="stat-label">Proposals run</div>
+                </div>
+                <div class="stat-block">
+                  <div class="stat-num">99.9%</div>
+                  <div class="stat-label">Uptime SLA</div>
+                </div>
+              </div>
+            </div>
+            <div class="partners-list">
+              <div class="partner-item">
+                <div class="partner-avatar">MC</div>
+                <div>
+                  <div class="partner-name">Meridian Co-op</div>
+                  <div class="partner-desc">Agricultural cooperative · 4,200 members · governance + treasury</div>
+                </div>
+              </div>
+              <div class="partner-item">
+                <div class="partner-avatar">HW</div>
+                <div>
+                  <div class="partner-name">Harvest Workers' Collective</div>
+                  <div class="partner-desc">Worker co-op · $1.8M treasury · automated spending policy</div>
+                </div>
+              </div>
+              <div class="partner-item">
+                <div class="partner-avatar">P6</div>
+                <div>
+                  <div class="partner-name">Platform6 Network</div>
+                  <div class="partner-desc">Network of 48 co-ops · unified member registry + API</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 6: CTA -->
+      <div class="slide slide-accent" data-slide="6">
+        <div class="slide-inner cta-layout">
+          <p class="eyebrow">The opportunity</p>
+          <h1 class="heading-xl">
+            Back the infrastructure of<br>
+            <span class="text-green">the new economy</span>
+          </h1>
+          <p class="body-text">
+            There are 3 million cooperatives worldwide. Less than 1% have purpose-built software. We're building the Stripe for democratic organizations — composable, developer-friendly, and trusted by members.
+          </p>
+          <div class="cta-actions" style="margin-top: 2rem;">
+            <a href="mailto:hello@commons.coop" class="btn-primary">
+              Get in touch ↗
+            </a>
+            <a href="index.html" class="btn-secondary">
+              Back to overview
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled>
+      ← Previous
+    </button>
+    <div class="progress-dots" id="dots"></div>
+    <div style="display:flex; align-items:center; gap:1rem;">
+      <span class="key-hint"><span class="key">←</span> <span class="key">→</span> keys</span>
+      <button class="nav-btn nav-btn-primary" id="nextBtn" onclick="navigate(1)">
+        Next →
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const TOTAL = 6;
+    let current = 0;
+
+    const track = document.getElementById('slidesTrack');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const counter = document.getElementById('slideCounter');
+    const dotsContainer = document.getElementById('dots');
+
+    // Build dots
+    for (let i = 0; i < TOTAL; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.addEventListener('click', () => goTo(i));
+      dotsContainer.appendChild(dot);
+    }
+
+    function goTo(index) {
+      current = Math.max(0, Math.min(TOTAL - 1, index));
+      track.style.transform = `translateX(-${current * 100}%)`;
+      counter.textContent = `${current + 1} / ${TOTAL}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.textContent = current === TOTAL - 1 ? 'Finish' : 'Next →';
+      nextBtn.className = 'nav-btn nav-btn-primary';
+      document.querySelectorAll('.dot').forEach((d, i) => {
+        d.className = 'dot' + (i === current ? ' active' : '');
+      });
+    }
+
+    function navigate(dir) {
+      if (dir === 1 && current === TOTAL - 1) {
+        window.location.href = 'index.html';
+        return;
+      }
+      goTo(current + dir);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') navigate(-1);
+    });
+
+    goTo(0);
+  </script>
+</body>
+</html>
